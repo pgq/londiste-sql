@@ -42,7 +42,7 @@ select londiste.create_partition('events', 'events_2011_01', 'id', 'ctime', '201
 select londiste.create_partition('events', 'events_2011_01', 'id', 'ctime', '2011-01-01'::timestamp, 'month');
 
 select count(*) from pg_indexes where schemaname='public' and tablename = 'events_2011_01';
-select count(*) from pg_constraint where conrelid = 'public.events_2011_01'::regclass;
+select count(*) from pg_constraint where conrelid = 'public.events_2011_01'::regclass and contype != 'n';
 select count(*) from pg_rules where schemaname = 'public' and tablename = 'events_2011_01';
 select trigger_name, event_manipulation, action_statement
     from information_schema.triggers

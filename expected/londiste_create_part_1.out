@@ -48,7 +48,7 @@ select count(*) from pg_indexes where schemaname='public' and tablename = 'event
      2
 (1 row)
 
-select count(*) from pg_constraint where conrelid = 'public.events_2011_01'::regclass;
+select count(*) from pg_constraint where conrelid = 'public.events_2011_01'::regclass and contype != 'n';
  count 
 -------
      3
