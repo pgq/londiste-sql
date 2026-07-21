@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
 #        PGVER: [14, 15, 16, 17, 18]
-        PGVER: [16]
+        PGVER: [17]
     steps:
       - name: "Checkout"
         uses: actions/checkout@v4
